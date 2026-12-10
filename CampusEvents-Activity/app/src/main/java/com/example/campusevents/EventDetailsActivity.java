@@ -36,23 +36,57 @@ public class EventDetailsActivity extends AppCompatActivity {
         //   Read the three extras with the same IntentKeys constants and the matching getters:
         //   String title, int seats, String venue.
         //   Use -1 as the default for seats. Why not 0? Your reflection asks you to explain it.
-
+        Intent intent = getIntent();
+        String title = intent.getStringExtra(IntentKeys.TITLE);
+        int seats = intent.getIntExtra(IntentKeys.SEATS, -1);
+        String venue = intent.getStringExtra(IntentKeys.VENUE);
 
         // TODO 9 (lab slide 12): find the TextViews eventTitle, seatCount, and venueText.
         //   Show each value, or a fallback when it is missing:
         //     title  → the title,           or "Untitled event"
         //     seats  → "Seats: " + seats,   or "Seats unavailable" when seats is below 0
         //     venue  → the venue,           or "Venue unavailable"
+        TextView eventTitle = findViewById(R.id.eventTitle);
+        TextView seatCount = findViewById(R.id.seatCount);
+        TextView venueText = findViewById(R.id.venueText);
 
+        if (title != null && !title.isEmpty()) {
+            eventTitle.setText(title);
+        } else {
+            eventTitle.setText("Untitled event");
+        }
+
+        if (seats >= 0) {
+            seatCount.setText("Seats: " + seats);
+        } else {
+            seatCount.setText("Seats unavailable");
+        }
+
+        if (venue != null && !venue.isEmpty()) {
+            venueText.setText(venue);
+        } else {
+            venueText.setText("Venue unavailable");
+        }
 
         // TODO 10 (lab slide 12): enable the openMap button only when venue is not null
         //   and not blank. Use setEnabled(...).
-
+        android.widget.Button openMap = findViewById(R.id.openMap);
+        boolean hasVenue = venue != null && !venue.trim().isEmpty();
+        openMap.setEnabled(hasVenue);
 
         // TODO 11 (lab slide 13): add a click listener to openMap that builds an implicit Intent.
         //   Uri location = Uri.parse("geo:0,0?q=" + Uri.encode(venue));
         //   Use Intent.ACTION_VIEW with that Uri and call startActivity() inside try/catch.
         //   On ActivityNotFoundException show Toast "No map app available." and stay on this screen.
+        openMap.setOnClickListener(v -> {
+            try {
+                Uri location = Uri.parse("geo:0,0?q=" + Uri.encode(venue));
+                Intent mapIntent = new Intent(Intent.ACTION_VIEW, location);
+                startActivity(mapIntent);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, "No map app available.", Toast.LENGTH_SHORT).show();
+            }
+        });
 
     }
 }

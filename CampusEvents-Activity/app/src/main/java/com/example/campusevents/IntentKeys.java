@@ -6,6 +6,9 @@ package com.example.campusevents;
  */
 public final class IntentKeys {
     private IntentKeys() {}
+    public static final String TITLE = "campus.event.TITLE";
+    public static final String SEATS = "campus.event.SEATS";
+    public static final String VENUE = "campus.event.VENUE";
 
     // TODO 2 (Part C · lab slide 9): declare three public static final String constants.
     //   TITLE  → "campus.event.TITLE"

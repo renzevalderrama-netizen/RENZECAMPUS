@@ -9,11 +9,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CampusEvents">
 
-        <!-- TODO 1 (Part A · lab slide 8): register EventDetailsActivity here.
-             Add an <activity> element whose name is ".EventDetailsActivity"
-             and set android:exported to "false" (only this app opens it).
-             Without this entry, tapping "View event details" crashes with
-             ActivityNotFoundException. Keep the MainActivity entry below as is. -->
+        <!-- TODO 1 (Part A · lab slide 8): register EventDetailsActivity here -->
+        <activity
+            android:name=".EventDetailsActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"
